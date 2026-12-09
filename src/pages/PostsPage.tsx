@@ -46,23 +46,55 @@ export function PostsPage() {
     return byStatus
   }, [posts])
 
+  // Topics still waiting on their first published article — the number that
+  // actually says how much of the blog exists, since every topic is a footer
+  // link pointing at the portfolio until one does.
+  const covered = new Set(
+    posts.filter((post) => post.status === 'published').map((post) => post.topic?.slug),
+  )
+  const uncovered = topics.length ? topics.length - covered.size : 0
+
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-bold tracking-tight">Posts</h1>
-        {!loading && (
-          <span className="text-sm text-slate-light">
-            {posts.length} shown
-            {counts.draft ? ` · ${counts.draft} draft` : ''}
-            {counts.published ? ` · ${counts.published} live` : ''}
-          </span>
-        )}
-        <Link to="/posts/new" className="btn-primary ml-auto">
-          New post
-        </Link>
+      <div className="flex flex-wrap items-end gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Posts</h1>
+          <p className="mt-1 text-sm text-slate">
+            Everything written for the blog, live and otherwise.
+          </p>
+        </div>
+        <div className="ml-auto flex gap-2">
+          <Link to="/import" className="btn-ghost">
+            Import batch
+          </Link>
+          <Link to="/posts/new" className="btn-primary">
+            New post
+          </Link>
+        </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="stat">
+          <span className="stat-value text-good">{counts.published ?? 0}</span>
+          <span className="stat-label">Live</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value text-slate">{counts.draft ?? 0}</span>
+          <span className="stat-label">Drafts</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value text-warn">{counts.scheduled ?? 0}</span>
+          <span className="stat-label">Scheduled</span>
+        </div>
+        <div className="stat">
+          <span className={`stat-value ${uncovered ? 'text-navy' : 'text-good'}`}>
+            {uncovered}
+          </span>
+          <span className="stat-label">Topics with none</span>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-3">
         <input
           className="field max-w-xs"
           placeholder="Search title, slug or excerpt…"
@@ -96,7 +128,7 @@ export function PostsPage() {
 
       {error && <p className="mt-5 text-sm text-danger">{error}</p>}
 
-      <div className="card mt-5 overflow-hidden">
+      <div className="card mt-4 overflow-hidden">
         {loading ? (
           <p className="p-8 text-center text-sm text-slate">Loading…</p>
         ) : posts.length === 0 ? (
@@ -122,7 +154,10 @@ export function PostsPage() {
             </thead>
             <tbody>
               {posts.map((post) => (
-                <tr key={post.id} className="border-b border-border/60 last:border-0 hover:bg-off-white">
+                <tr
+                  key={post.id}
+                  className="border-b border-border/60 transition-colors last:border-0 hover:bg-cyan/4"
+                >
                   <td className="px-4 py-3">
                     <Link to={`/posts/${post.id}`} className="font-semibold text-navy hover:text-cyan">
                       {post.title || <span className="text-slate-light">Untitled</span>}

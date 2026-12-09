@@ -8,7 +8,10 @@
   --color-off-white: #f4f8fb;
   --color-slate: #4a6278;
   --color-slate-light: #7a96ad;
-  --color-border: rgba(0, 45, 84, 0.14);
+  --color-border: rgba(0, 45, 84, 0.12);
+  --color-surface: #ffffff;
+  --shadow-card: 0 1px 2px rgba(0, 45, 84, 0.05), 0 8px 24px -16px rgba(0, 45, 84, 0.25);
+  --shadow-lift: 0 2px 4px rgba(0, 45, 84, 0.06), 0 16px 40px -20px rgba(0, 45, 84, 0.35);
   --color-danger: #d1495b;
   --color-warn: #c98a1e;
   --color-good: #1f9d6b;
@@ -18,9 +21,19 @@
   * { box-sizing: border-box; }
 
   body {
-    @apply bg-off-white text-navy antialiased;
+    @apply text-navy antialiased;
     font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     margin: 0;
+    /* A flat grey reads as unfinished at full height; the wash gives the page
+       somewhere to start without competing with the cards. */
+    background:
+      radial-gradient(60rem 28rem at 12% -6rem, rgba(41, 171, 226, 0.09), transparent 60%),
+      var(--color-off-white);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(41, 171, 226, 0.25);
   }
 
   /* Monospace wherever a value is an identifier rather than prose — slugs,
@@ -34,8 +47,9 @@
 @layer components {
   .field {
     @apply w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-navy
-           outline-none transition-colors placeholder:text-slate-light
-           focus:border-cyan focus:ring-2 focus:ring-cyan/20;
+           outline-none transition-all duration-200 placeholder:text-slate-light
+           focus:border-cyan focus:ring-4 focus:ring-cyan/12;
+    box-shadow: inset 0 1px 2px rgba(0, 45, 84, 0.04);
   }
 
   .label {
@@ -53,11 +67,44 @@
            disabled:opacity-50;
   }
 
-  .btn-primary { @apply bg-cyan text-white hover:bg-[#1f93c4]; }
-  .btn-ghost   { @apply border border-border bg-white text-navy hover:border-cyan hover:text-cyan; }
-  .btn-danger  { @apply border border-danger/30 bg-white text-danger hover:bg-danger hover:text-white; }
+  .btn-primary {
+    @apply bg-cyan text-white hover:bg-[#1f93c4] active:translate-y-px;
+    box-shadow: 0 1px 2px rgba(0, 45, 84, 0.12), 0 6px 16px -8px rgba(41, 171, 226, 0.6);
+  }
+  .btn-ghost {
+    @apply border border-border bg-white text-navy hover:border-cyan hover:text-cyan
+           active:translate-y-px;
+    box-shadow: 0 1px 2px rgba(0, 45, 84, 0.04);
+  }
+  .btn-danger {
+    @apply border border-danger/30 bg-white text-danger hover:bg-danger hover:text-white
+           active:translate-y-px;
+  }
 
-  .card { @apply rounded-xl border border-border bg-white; }
+  /* Listed together rather than `@apply card` — Tailwind v4 will not apply a
+     class that is itself defined in a layer. */
+  .card,
+  .card-interactive,
+  .stat {
+    @apply rounded-xl border border-border bg-white;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* A card that is also a target — the posts table, the import rows. */
+  .card-interactive {
+    @apply transition-all duration-200;
+  }
+  .card-interactive:hover {
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(41, 171, 226, 0.4);
+  }
+
+  /* Small labelled figure, for the counts above the posts table. */
+  .stat {
+    @apply flex flex-col gap-1 px-4 py-3;
+  }
+  .stat-value { @apply text-2xl font-bold tracking-tight tabular-nums; }
+  .stat-label { @apply text-[11px] font-semibold tracking-[0.1em] text-slate uppercase; }
 }
 
 /* Rendered markdown in the preview pane. */

@@ -34,6 +34,8 @@ export interface ImportArticle {
   seo_description?: string
   hero_image_url?: string
   hero_image_alt?: string
+  /** 1200x630. Falls back to the hero, then the site default. */
+  og_image_url?: string
 }
 
 export interface ImportRow {
@@ -140,6 +142,7 @@ export async function planImport(articles: ImportArticle[]): Promise<ImportPlan>
       faq: article.faq ?? [],
       hero_image_url: article.hero_image_url ?? null,
       hero_image_alt: article.hero_image_alt ?? null,
+      og_image_url: article.og_image_url ?? null,
       topic_id: topicId,
       author_id: authorId,
     })
@@ -198,16 +201,19 @@ export async function runImport(plan: ImportPlan): Promise<ImportResult[]> {
       seo_description: row.article.seo_description?.trim() || null,
       hero_image_url: row.article.hero_image_url?.trim() || null,
       hero_image_alt: row.article.hero_image_alt?.trim() || null,
-      // Always a draft. An import is a delivery, not a publication.
-      status: 'draft',
+      og_image_url: row.article.og_image_url?.trim() || null,
     }
 
     try {
       if (row.existingId) {
+        // Status is deliberately absent on an update: re-importing to correct
+        // a typo or attach an image must not quietly unpublish a live article.
         await updatePost(row.existingId, draft)
         results.push({ slug: row.slug, ok: true, action: 'updated' })
       } else {
-        await createPost(draft)
+        // New articles arrive as drafts. An import is a delivery, not a
+        // publication.
+        await createPost({ ...draft, status: 'draft' })
         results.push({ slug: row.slug, ok: true, action: 'created' })
       }
     } catch (error) {
