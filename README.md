@@ -35,12 +35,16 @@ Then apply the migrations, in order, in **Supabase Dashboard → SQL Editor**:
 
 | File | What it does |
 |---|---|
-| `supabase/migrations/blog_001_schema.sql` | Tables, triggers, RLS |
-| `supabase/migrations/blog_002_seed_topics.sql` | The 18 topics and a default author |
+| `supabase/migrations/20261210000001_blog_schema.sql` | Tables, triggers, RLS |
+| `supabase/migrations/20261210000002_blog_seed_topics.sql` | The 18 topics and a default author |
 
-They are prefixed `blog_` rather than continuing the portfolio's `001`–`030`
-sequence, because both repos add migrations to one shared database and a
-numeric collision would be silent and nasty.
+Or paste `supabase/migrations/RUN_ME_blog_setup.sql`, which is both of them
+in one transaction — no database password needed, the SQL Editor runs as your
+logged-in session.
+
+Filenames are timestamped, the convention the Supabase CLI expects. That also
+keeps them from ever colliding with the portfolio's hand-applied `001`–`030`
+series, which share this one database.
 
 Sign in with the same account you use for the portfolio admin — access is
 `public.is_admin()`, so there is one admin list across both tools.

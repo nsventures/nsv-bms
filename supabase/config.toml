@@ -1,0 +1,4 @@
+# Points the CLI at the same Supabase project the portfolio app uses.
+# Both repos add migrations to this one database; timestamped filenames keep
+# them from ever colliding with the portfolio's hand-applied 001-030 series.
+project_id = "ozkhlknqrzhgsvrwjhtj"

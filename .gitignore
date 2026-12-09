@@ -7,3 +7,6 @@ dist-ssr
 *.local
 .DS_Store
 .vercel
+
+# Local CLI link state, not secrets but not shared either.
+supabase/.temp
