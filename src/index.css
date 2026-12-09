@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #002d54;
+  --color-navy-dark: #001a33;
+  --color-navy-deep: #011627;
+  --color-cyan: #29abe2;
+  --color-off-white: #f4f8fb;
+  --color-slate: #4a6278;
+  --color-slate-light: #7a96ad;
+  --color-border: rgba(0, 45, 84, 0.14);
+  --color-danger: #d1495b;
+  --color-warn: #c98a1e;
+  --color-good: #1f9d6b;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply bg-off-white text-navy antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    margin: 0;
+  }
+
+  /* Monospace wherever a value is an identifier rather than prose — slugs,
+     paths and redirects are read character by character. */
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-navy
+           outline-none transition-colors placeholder:text-slate-light
+           focus:border-cyan focus:ring-2 focus:ring-cyan/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold tracking-[0.1em] text-slate uppercase;
+  }
+
+  /* Listed together rather than `.btn-primary { @apply btn }` — Tailwind v4
+     will not apply a class that is itself defined in a layer. */
+  .btn,
+  .btn-primary,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2
+           text-sm font-semibold transition-colors disabled:cursor-not-allowed
+           disabled:opacity-50;
+  }
+
+  .btn-primary { @apply bg-cyan text-white hover:bg-[#1f93c4]; }
+  .btn-ghost   { @apply border border-border bg-white text-navy hover:border-cyan hover:text-cyan; }
+  .btn-danger  { @apply border border-danger/30 bg-white text-danger hover:bg-danger hover:text-white; }
+
+  .card { @apply rounded-xl border border-border bg-white; }
+}
+
+/* Rendered markdown in the preview pane. */
+.prose-nsv { @apply text-[15px] leading-relaxed text-slate; }
+.prose-nsv h1 { @apply mt-0 mb-4 text-2xl font-bold text-navy; }
+.prose-nsv h2 { @apply mt-8 mb-3 text-xl font-bold text-navy; }
+.prose-nsv h3 { @apply mt-6 mb-2 text-base font-bold text-navy; }
+.prose-nsv p { @apply my-4; }
+.prose-nsv ul { @apply my-4 list-disc space-y-1 pl-5 marker:text-cyan; }
+.prose-nsv ol { @apply my-4 list-decimal space-y-1 pl-5 marker:text-cyan; }
+.prose-nsv a { @apply text-cyan underline underline-offset-2; }
+.prose-nsv blockquote { @apply my-4 border-l-2 border-cyan pl-4 italic; }
+.prose-nsv img { @apply my-5 w-full rounded-lg; }
+.prose-nsv code { @apply rounded bg-navy/5 px-1 py-0.5 text-[0.85em]; }
+.prose-nsv pre { @apply my-4 overflow-x-auto rounded-lg bg-navy-deep p-4 text-white; }
+.prose-nsv pre code { @apply bg-transparent p-0; }
+.prose-nsv table { @apply my-4 w-full border-collapse text-sm; }
+.prose-nsv th, .prose-nsv td { @apply border border-border px-3 py-2 text-left; }
