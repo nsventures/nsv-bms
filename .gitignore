@@ -10,3 +10,6 @@ dist-ssr
 
 # Local CLI link state, not secrets but not shared either.
 supabase/.temp
+
+# TypeScript incremental build artifacts
+*.tsbuildinfo
