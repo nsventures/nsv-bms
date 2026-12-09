@@ -26,9 +26,12 @@ export function LoginPage({ denied, email }: { denied: boolean; email: string | 
   return (
     <div className="flex min-h-screen items-center justify-center bg-navy-deep px-5">
       <div className="w-full max-w-sm">
-        <p className="text-center text-lg font-bold text-white">
-          NS Ventures <span className="text-cyan">Blog Studio</span>
-        </p>
+        <div className="flex flex-col items-center gap-3">
+          <img src="/logo.png" alt="NS Ventures" width={500} height={123} className="h-9 w-auto" />
+          <span className="text-[11px] font-semibold tracking-[0.18em] text-cyan uppercase">
+            Blog Studio
+          </span>
+        </div>
 
         {!configured ? (
           <div className="card mt-7 p-5 text-sm text-slate">

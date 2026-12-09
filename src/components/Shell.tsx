@@ -11,17 +11,6 @@ const NAV = [
   { to: '/redirects', label: 'Redirects' },
 ]
 
-/** The NS Ventures mark, drawn rather than loaded — one request fewer. */
-function Mark() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden>
-      <rect width="32" height="32" rx="7" fill="#29abe2" fillOpacity="0.14" />
-      <path d="M16 6L26 11.5V20.5L16 26L6 20.5V11.5L16 6Z" stroke="#29abe2" strokeWidth="1.6" fill="none" />
-      <path d="M16 10L22 13.25V18.75L16 22L10 18.75V13.25L16 10Z" fill="#29abe2" fillOpacity="0.55" />
-    </svg>
-  )
-}
-
 export function Shell({ children, email }: { children: ReactNode; email: string | null }) {
   return (
     <div className="min-h-screen">
@@ -33,13 +22,11 @@ export function Shell({ children, email }: { children: ReactNode; email: string 
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_12rem_at_10%_-4rem,rgba(41,171,226,0.22),transparent_70%)]"
         />
         <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
-          <span className="flex items-center gap-2.5">
-            <Mark />
-            <span className="text-sm leading-tight font-bold tracking-tight text-white">
-              NS Ventures
-              <span className="block text-[11px] font-semibold tracking-[0.14em] text-cyan uppercase">
-                Blog Studio
-              </span>
+          <span className="flex items-center gap-3">
+            {/* The real wordmark, white version — the bar is always dark. */}
+            <img src="/logo.png" alt="NS Ventures" width={500} height={123} className="h-7 w-auto" />
+            <span className="hidden border-l border-white/15 pl-3 text-[11px] font-semibold tracking-[0.14em] text-cyan uppercase sm:block">
+              Blog Studio
             </span>
           </span>
 
