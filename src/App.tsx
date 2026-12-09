@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage'
 import { PostsPage } from './pages/PostsPage'
 import { PostEditorPage } from './pages/PostEditorPage'
 import { TopicsPage } from './pages/TopicsPage'
+import { ImportPage } from './pages/ImportPage'
 import { RedirectsPage } from './pages/RedirectsPage'
 import { isAdmin } from './lib/auth'
 import { getSupabase, isConfigured } from './lib/supabase'
@@ -66,6 +67,7 @@ export default function App() {
           <Route path="/posts/new" element={<PostEditorPage />} />
           <Route path="/posts/:id" element={<PostEditorPage />} />
           <Route path="/topics" element={<TopicsPage />} />
+          <Route path="/import" element={<ImportPage />} />
           <Route path="/redirects" element={<RedirectsPage />} />
           <Route path="*" element={<Navigate to="/posts" replace />} />
         </Routes>

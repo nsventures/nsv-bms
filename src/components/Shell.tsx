@@ -6,6 +6,7 @@ import { signOut } from '../lib/auth'
 const NAV = [
   { to: '/posts', label: 'Posts' },
   { to: '/topics', label: 'Topics' },
+  { to: '/import', label: 'Import' },
   { to: '/redirects', label: 'Redirects' },
 ]
 
