@@ -9,6 +9,7 @@ const NAV = [
   { to: '/topics', label: 'Topics' },
   { to: '/import', label: 'Import' },
   { to: '/redirects', label: 'Redirects' },
+  { to: '/portfolio', label: 'Portfolio' },
 ]
 
 export function Shell({ children, email }: { children: ReactNode; email: string | null }) {

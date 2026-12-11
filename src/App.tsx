@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { Shell } from './components/Shell'
@@ -8,6 +8,14 @@ import { PostEditorPage } from './pages/PostEditorPage'
 import { TopicsPage } from './pages/TopicsPage'
 import { ImportPage } from './pages/ImportPage'
 import { RedirectsPage } from './pages/RedirectsPage'
+import { AdminProductionGate } from './portfolio/components/AdminProductionGate'
+
+/**
+ * Loaded on demand. It is the largest thing in the app -- it brings
+ * framer-motion and the xlsx parser the bulk uploader needs -- and most
+ * visits here are to write a post, not to touch the portfolio.
+ */
+const PortfolioAdmin = lazy(() => import('./portfolio/PortfolioAdmin'))
 import { isAdmin } from './lib/auth'
 import { getSupabase, isConfigured } from './lib/supabase'
 
@@ -69,6 +77,26 @@ export default function App() {
           <Route path="/topics" element={<TopicsPage />} />
           <Route path="/import" element={<ImportPage />} />
           <Route path="/redirects" element={<RedirectsPage />} />
+          {/* The portfolio admin, with the shared-password door it has always
+              had in front of it. That is now a second gate on top of the
+              Studio's own sign-in; drop AdminProductionGate if one is
+              enough. */}
+          <Route
+            path="/portfolio/*"
+            element={
+              <AdminProductionGate>
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-screen items-center justify-center text-sm text-slate">
+                      Loading…
+                    </div>
+                  }
+                >
+                  <PortfolioAdmin />
+                </Suspense>
+              </AdminProductionGate>
+            }
+          />
           <Route path="*" element={<Navigate to="/posts" replace />} />
         </Routes>
       </Shell>

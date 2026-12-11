@@ -31,3 +31,15 @@ export function getSupabase(): SupabaseClient {
 export const PUBLIC_SITE_URL = (
   (import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined) || 'https://www.nsventures.in'
 ).replace(/\/+$/, '')
+
+/**
+ * Alias for the name the portfolio admin uses. Same client either way —
+ * two createClient calls would mean two auth sessions in one tab.
+ */
+export const isSupabaseConfigured = isConfigured
+
+/** Public URL for a tour thumbnail in the tour-thumbs bucket. */
+export function getTourThumbPublicUrl(path: string): string {
+  const normalized = path.replace(/^\/+/, '').replace(/^tour-thumbs\//, '')
+  return `${(url ?? '').replace(/\/+$/, '')}/storage/v1/object/public/tour-thumbs/${normalized}`
+}

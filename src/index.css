@@ -5,6 +5,8 @@
   --color-navy-dark: #001a33;
   --color-navy-deep: #011627;
   --color-cyan: #29abe2;
+  /* Used by the portfolio admin, which came over from the public site. */
+  --color-cyan-bright: #00aeef;
   --color-off-white: #f4f8fb;
   --color-slate: #4a6278;
   --color-slate-light: #7a96ad;
@@ -123,3 +125,13 @@
 .prose-nsv pre code { @apply bg-transparent p-0; }
 .prose-nsv table { @apply my-4 w-full border-collapse text-sm; }
 .prose-nsv th, .prose-nsv td { @apply border border-border px-3 py-2 text-left; }
+
+/*
+ * The portfolio admin marks its headings with `font-display`, which on the
+ * public site is a utility over a separate display face. The Studio runs one
+ * typeface, so this keeps the markup working without pulling in a second.
+ */
+@utility font-display {
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
