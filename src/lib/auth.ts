@@ -21,3 +21,17 @@ export async function signIn(email: string, password: string): Promise<void> {
 export async function signOut(): Promise<void> {
   await getSupabase().auth.signOut()
 }
+
+/** Email a password-reset link back to the Studio. */
+export async function sendPasswordReset(email: string): Promise<void> {
+  const { error } = await getSupabase().auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/`,
+  })
+  if (error) throw new Error(error.message)
+}
+
+/** Set a new password, once a recovery link has established a session. */
+export async function updatePassword(password: string): Promise<void> {
+  const { error } = await getSupabase().auth.updateUser({ password })
+  if (error) throw new Error(error.message)
+}
