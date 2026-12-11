@@ -26,9 +26,6 @@ export function Shell({ children, email }: { children: ReactNode; email: string 
           <span className="flex items-center gap-3">
             {/* The real wordmark, white version — the bar is always dark. */}
             <img src="/logo.png" alt="NS Ventures" width={500} height={123} className="h-7 w-auto" />
-            <span className="hidden border-l border-white/15 pl-3 text-[11px] font-semibold tracking-[0.14em] text-cyan uppercase sm:block">
-              Blog Studio
-            </span>
           </span>
 
           <nav className="flex items-center gap-0.5" aria-label="Sections">
