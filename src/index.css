@@ -4,6 +4,9 @@
   --color-navy: #002d54;
   --color-navy-dark: #001a33;
   --color-navy-deep: #011627;
+  /* Used by components that came over with the portfolio admin. */
+  --color-navy-card: #0a2440;
+  --color-navy-light: #0f3a63;
   --color-cyan: #29abe2;
   /* Used by the portfolio admin, which came over from the public site. */
   --color-cyan-bright: #00aeef;
